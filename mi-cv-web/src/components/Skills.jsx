@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
+import { Cloud, ShieldCheck, Settings2, Code2, Link2, BrainCircuit } from 'lucide-react'
 
 const SKILLS = [
   {
-    icon: '☁️',
+    icon: Cloud,
     color: 'cyan',
     title: 'Cloud & Infraestructura',
     points: [
@@ -12,7 +13,7 @@ const SKILLS = [
     ],
   },
   {
-    icon: '🛡️',
+    icon: ShieldCheck,
     color: 'emerald',
     title: 'Redes y Ciberseguridad',
     points: [
@@ -22,7 +23,7 @@ const SKILLS = [
     ],
   },
   {
-    icon: '⚙️',
+    icon: Settings2,
     color: 'purple',
     title: 'Automatización & Scripting',
     points: [
@@ -32,7 +33,7 @@ const SKILLS = [
     ],
   },
   {
-    icon: '💻',
+    icon: Code2,
     color: 'cyan',
     title: 'Desarrollo Full-Stack',
     points: [
@@ -42,7 +43,7 @@ const SKILLS = [
     ],
   },
   {
-    icon: '🔗',
+    icon: Link2,
     color: 'emerald',
     title: 'Integración de Sistemas',
     points: [
@@ -52,7 +53,7 @@ const SKILLS = [
     ],
   },
   {
-    icon: '🧠',
+    icon: BrainCircuit,
     color: 'purple',
     title: 'Inteligencia Artificial Aplicada',
     points: [
@@ -85,6 +86,7 @@ function Skills() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {SKILLS.map((skill, i) => {
           const c = COLOR_MAP[skill.color]
+          const Icon = skill.icon
           return (
             <motion.div
               key={skill.title}
@@ -95,7 +97,7 @@ function Skills() {
               className={`bg-white/[0.03] backdrop-blur-xl p-7 rounded-2xl border border-white/10 ${c.border} transition-colors duration-300 shadow-lg shadow-black/20`}
             >
               <h3 className={`text-lg font-bold mb-4 flex items-center gap-3 ${c.text}`}>
-                <span className="text-2xl">{skill.icon}</span> {skill.title}
+                <Icon size={22} strokeWidth={1.8} /> {skill.title}
               </h3>
               <ul className="space-y-2.5 text-slate-400 text-sm leading-relaxed">
                 {skill.points.map((point) => (

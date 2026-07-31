@@ -1,26 +1,27 @@
 import { motion } from 'framer-motion'
+import { TerminalSquare, Cpu, Workflow, Sparkles } from 'lucide-react'
 
 const COURSES = [
   {
-    icon: '⌘',
+    icon: TerminalSquare,
     title: 'Claude Code in Action',
     desc: 'Uso avanzado de Claude Code en línea de comandos: arquitectura del agente, gestión de contexto (CLAUDE.md), integración con servidores MCP y GitHub, y extensión mediante hooks.',
     tags: ['CLAUDE.md', 'MCP', 'Hooks', 'GitHub'],
   },
   {
-    icon: '◆',
+    icon: Cpu,
     title: 'Claude Platform 101',
     desc: 'Desarrollo con la Claude API: estructura de solicitudes, selección de modelo (Opus, Sonnet, Haiku), tool use, servidores MCP y gestión de contexto para agentes.',
     tags: ['Claude API', 'Tool Use', 'Opus/Sonnet/Haiku'],
   },
   {
-    icon: '▣',
+    icon: Workflow,
     title: 'Claude Code 101',
     desc: 'Agentes de IA para programación: flujo Explore-Plan-Code-Commit, gestión de permisos, subagentes y control determinista del flujo de trabajo.',
     tags: ['Explore-Plan-Code-Commit', 'Subagentes', 'Permisos'],
   },
   {
-    icon: '✦',
+    icon: Sparkles,
     title: 'Claude 101',
     desc: 'Uso de Claude en el trabajo diario: redacción de instrucciones claras (prompting) y casos de uso comunes para productividad asistida por IA.',
     tags: ['Prompting', 'Productividad'],
@@ -28,6 +29,7 @@ const COURSES = [
 ]
 
 function CourseCard({ course, index }) {
+  const Icon = course.icon
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -41,8 +43,8 @@ function CourseCard({ course, index }) {
       <div className="relative h-full rounded-2xl bg-slate-950/90 backdrop-blur-xl p-7 border border-white/5">
         <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-orange-500/10 blur-2xl group-hover:bg-orange-500/20 transition-colors duration-500" />
 
-        <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400/20 to-purple-400/20 border border-orange-400/20 text-orange-300 text-xl font-bold mb-5">
-          {course.icon}
+        <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400/20 to-purple-400/20 border border-orange-400/20 text-orange-300 mb-5">
+          <Icon size={22} strokeWidth={1.8} />
         </div>
 
         <h3 className="text-slate-100 font-bold text-lg mb-3 leading-snug">{course.title}</h3>

@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
+import { Truck, Factory, Bot, ClipboardList } from 'lucide-react'
 
 const PROJECTS = [
   {
-    icon: '🚚',
+    icon: Truck,
     color: 'cyan',
     title: 'Sistema de Gestión de Flota',
     role: 'Desarrollador · Project Owner',
@@ -15,7 +16,7 @@ const PROJECTS = [
     ],
   },
   {
-    icon: '🏭',
+    icon: Factory,
     color: 'emerald',
     title: 'Gestión de Órdenes de Producción',
     role: 'Colaborador de desarrollo',
@@ -26,7 +27,7 @@ const PROJECTS = [
     ],
   },
   {
-    icon: '🤖',
+    icon: Bot,
     color: 'purple',
     title: 'Agente de IA para Redes Sociales',
     role: 'Desarrollador de IA aplicada',
@@ -65,6 +66,7 @@ const COLOR_MAP = {
 function ProjectCard({ project, index }) {
   const c = COLOR_MAP[project.color]
   const fromLeft = index % 2 === 0
+  const Icon = project.icon
 
   return (
     <div className="relative md:grid md:grid-cols-2 md:gap-10 items-center">
@@ -85,7 +87,9 @@ function ProjectCard({ project, index }) {
           }`}
         >
           <div className="flex items-center gap-3 mb-1">
-            <span className="text-2xl">{project.icon}</span>
+            <span className={`flex items-center justify-center h-9 w-9 rounded-lg bg-white/5 border border-white/10 ${c.text}`}>
+              <Icon size={18} strokeWidth={2} />
+            </span>
             <h3 className="text-lg font-bold text-slate-100">{project.title}</h3>
           </div>
           <p className={`text-xs font-mono tracking-wide mb-4 ${c.text}`}>{project.role}</p>
@@ -150,7 +154,7 @@ function Experience() {
         className="mt-20 rounded-2xl border border-slate-700/50 bg-white/[0.02] p-8 backdrop-blur-xl"
       >
         <h3 className="text-slate-200 font-bold mb-4 flex items-center gap-2">
-          <span className="text-lg">📋</span> Forma de trabajo
+          <ClipboardList size={18} className="text-slate-300" /> Forma de trabajo
         </h3>
         <p className="text-slate-400 text-sm leading-relaxed">
           Colaboro activamente en auditorías de infraestructura, documentación de arquitecturas en la nube y proyectos

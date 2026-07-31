@@ -1,3 +1,6 @@
+import { Mail } from 'lucide-react'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+
 function Footer() {
   return (
     <footer id="contacto" className="relative border-t border-white/5 py-10">
@@ -8,28 +11,28 @@ function Footer() {
 
         <div className="flex items-center gap-6 text-sm font-medium">
           <a
-            href="https://github.com/tu-usuario"
+            href="https://github.com/WildanXdaz"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 hover:text-cyan-400 transition-colors duration-300"
+            className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors duration-300"
           >
-            GitHub
+            <GitHubIcon size={18} /> GitHub
           </a>
 
           <a
-            href="https://linkedin.com/in/tu-perfil"
+            href="https://www.linkedin.com/in/gerardo-aguilar-barrera-"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 hover:text-cyan-400 transition-colors duration-300"
+            className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors duration-300"
           >
-            LinkedIn
+            <LinkedInIcon size={18} /> LinkedIn
           </a>
 
           <a
             href="mailto:laloperzo23@gmail.com"
-            className="text-slate-400 hover:text-emerald-400 transition-colors duration-300 flex items-center gap-2"
+            className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 transition-colors duration-300"
           >
-            <span>✉️</span> laloperzo23@gmail.com
+            <Mail size={18} strokeWidth={1.8} /> laloperzo23@gmail.com
           </a>
         </div>
       </div>
