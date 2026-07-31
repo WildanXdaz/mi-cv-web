@@ -18,7 +18,7 @@ const PROYECTOS = [
   {
     icon: ShieldCheck,
     color: 'emerald',
-    range: '2024 — Presente',
+    range: '2025',
     title: 'Implementación de Seguridad y Hardening',
     subtitle: 'Hardening de Servidores / Seguridad en Servicios',
     points: [
