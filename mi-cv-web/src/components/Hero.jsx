@@ -32,7 +32,7 @@ function Hero() {
         </p>
 
         <p className="text-slate-400 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-          Próximo a egresar, con especialización en <strong className="text-slate-200 font-semibold">Seguridad en
+          Especializado en <strong className="text-slate-200 font-semibold">Seguridad en
           Infraestructura y Servicios</strong>: hardening de servidores, administración de redes y protección de
           sistemas. Complemento este perfil con experiencia práctica en entornos <strong className="text-slate-200 font-semibold">AWS</strong> y
           virtualización con <strong className="text-slate-200 font-semibold">VMware</strong>, automatización con
