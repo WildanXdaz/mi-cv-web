@@ -17,7 +17,8 @@ const SKILLS = [
     color: 'emerald',
     title: 'Redes y Ciberseguridad',
     points: [
-      'Implementación de seguridad de red con equipos Fortinet y configuración de VPNs.',
+      'Hardening de servidores y aplicación de políticas de seguridad en servicios de red.',
+      'Diseño de topologías LAN/WAN, enrutamiento y seguridad con equipos Fortinet y VPNs.',
       'Redes virtuales (VMnet), zonas desmilitarizadas (DMZ) y firewalls (Sophos).',
       'Auditoría con Tails, Tor y Kali Linux; análisis de rendimiento con Pingdom y GTmetrix.',
     ],

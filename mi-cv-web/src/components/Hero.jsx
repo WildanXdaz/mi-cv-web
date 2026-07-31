@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 
-const STACK_PILLS = ['AWS', 'VMware', 'Fortinet', 'Python', 'n8n', 'FastAPI', 'React', 'LLMs']
+const STACK_PILLS = ['Hardening', 'Redes LAN/WAN', 'AWS', 'VMware', 'Fortinet', 'Python', 'n8n', 'React']
 
 function Hero() {
   return (
@@ -19,21 +19,25 @@ function Hero() {
           Disponible para proyectos
         </span>
 
-        <h1 className="font-display text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 mb-6 tracking-tight leading-[1.05]">
+        <h1 className="font-display text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 mb-4 tracking-tight leading-[1.05]">
           Gerardo Aguilar
         </h1>
 
+        <p className="text-slate-400 text-sm md:text-base font-mono tracking-wide mb-6">
+          Ingeniero en Sistemas Computacionales · Instituto Tecnológico de Morelia
+        </p>
+
         <p className="text-xl md:text-2xl font-display text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 font-semibold mb-8">
-          Infraestructura Cloud · Automatización · Desarrollo con IA
+          Seguridad de Infraestructura · Automatización · Desarrollo con IA
         </p>
 
         <p className="text-slate-400 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-          Especialista en TI apasionado por la infraestructura cloud, redes y el desarrollo de software.
-          Administro entornos <strong className="text-slate-200 font-semibold">AWS</strong> (S3, CloudFront, Aurora RDS,
-          Landing Zones) y virtualización con <strong className="text-slate-200 font-semibold">VMware</strong>, además de
-          implementar seguridad de red con equipos <strong className="text-slate-200 font-semibold">Fortinet</strong>.
-          Automatizo procesos con <strong className="text-slate-200 font-semibold">Python, Bash y n8n</strong>, y construyo
-          productos web modernos con <strong className="text-slate-200 font-semibold">React, Vite y Tailwind</strong>.
+          Próximo a egresar, con especialización en <strong className="text-slate-200 font-semibold">Seguridad en
+          Infraestructura y Servicios</strong>: hardening de servidores, administración de redes y protección de
+          sistemas. Complemento este perfil con experiencia práctica en entornos <strong className="text-slate-200 font-semibold">AWS</strong> y
+          virtualización con <strong className="text-slate-200 font-semibold">VMware</strong>, automatización con
+          <strong className="text-slate-200 font-semibold"> Python, Bash y n8n</strong>, y desarrollo web con
+          <strong className="text-slate-200 font-semibold"> React, Vite y Tailwind</strong>.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-2 mb-10">

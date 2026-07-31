@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 
 const LINKS = [
-  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#top', label: 'Sobre mí' },
+  { href: '#educacion', label: 'Educación' },
   { href: '#experiencia', label: 'Experiencia' },
   { href: '#certificaciones', label: 'IA & Claude' },
   { href: '#habilidades', label: 'Stack' },

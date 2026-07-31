@@ -126,13 +126,13 @@ function Experience() {
         transition={{ duration: 0.6 }}
         className="text-center mb-6"
       >
-        <span className="text-cyan-400 font-mono text-sm tracking-widest uppercase">Grupo Ortiz — Rol Actual</span>
+        <span className="text-cyan-400 font-mono text-sm tracking-widest uppercase">Grupo Ortiz</span>
         <h2 className="font-display text-3xl md:text-5xl font-bold mt-3 mb-6 text-slate-100">
-          Propiedad técnica de sistemas internos
+          Experiencia profesional reciente
         </h2>
         <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Diseño, desarrollo y mantengo sistemas de automatización de misión crítica, trabajando bajo un framework propio
-          que exige documentación rigurosa, trazabilidad de errores y verificación constante.
+          Colaboro en el desarrollo de sistemas internos de automatización, trabajando bajo un framework propio que exige
+          documentación, trazabilidad de errores y verificación constante en cada entrega.
         </p>
       </motion.div>
 
