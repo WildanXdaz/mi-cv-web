@@ -1,16 +1,26 @@
-# React + Vite
+# CV web — Gerardo Aguilar Barrera
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio personal de CV. React 19 + Vite + Tailwind CSS 4 + Framer Motion.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # servidor local en http://localhost:5173
+npm run lint
+npm run build
+```
 
-## React Compiler
+## Diseño
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Centro de mando oscuro** con un solo color de marca (naranja); verde, ámbar y rojo se reservan para estados.
+- **Liquid glass** solo en lo que flota: barra de navegación, menú móvil, ventanas y el botón flotante.
+  Las tarjetas son sólidas. La refracción (`src/lib/liquidGlass.js`) funciona en navegadores Chromium;
+  en el resto, y con `prefers-reduced-transparency`, queda un cristal esmerilado solo con CSS.
+- **Fuentes alojadas en el sitio** (Space Grotesk, Inter y JetBrains Mono vía `@fontsource`): no se pide nada a Google.
+- Respeta `prefers-reduced-motion` y `prefers-reduced-transparency`; foco visible y navegación por teclado.
 
-## Expanding the ESLint configuration
+## Seguridad del repositorio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Este repositorio es público. No subas `.env`, llaves, códigos de recuperación, PDFs del CV (llevan teléfono)
+ni documentos internos de trabajo; el `.gitignore` ya cubre los casos comunes. El teléfono se deja fuera del sitio a propósito.

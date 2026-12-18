@@ -1,2 +1,21 @@
 # Personal CV exports (photo + PDFs) — not part of the public site
 cv-pdf/
+
+# Stray notes at the repo root (a local-URL note was committed here once)
+/*.txt
+
+# Secrets and credentials: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*recovery*
+*credentials*
+secrets/
+
+# Internal design docs: not for a public repo
+diseno_frontend/
