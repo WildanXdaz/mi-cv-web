@@ -26,7 +26,7 @@ function Education() {
   return (
     <section id="educacion" aria-labelledby="educacion-titulo" className="relative px-5 py-10 sm:px-7 md:py-14">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="03" eyebrow="Formación" title="Educación" headingId="educacion-titulo" tone="emerald" />
+        <SectionHeader index="03" eyebrow="Formación" title="Educación" headingId="educacion-titulo" />
 
         <div className="grid gap-3.5 lg:grid-cols-[1fr_1.1fr]">
           <Reveal className="card card-acc">

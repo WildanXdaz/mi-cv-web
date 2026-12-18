@@ -1,5 +1,6 @@
 import { ArrowDown, Languages, MapPin, ShieldCheck, Briefcase } from 'lucide-react'
 import { CONTACT } from '../data/contact'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
 import { KPI, Reveal } from './ui'
 import { staggerDelay } from '../lib/motion'
 
@@ -32,7 +33,7 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative px-5 pb-6 pt-[calc(var(--bar-floor)+2.5rem)] sm:px-7 lg:pt-[calc(var(--bar-floor)+4rem)]"
+      className="relative px-5 pb-6 pt-[calc(var(--bar-floor)+2.5rem)] sm:px-7 lg:pt-[calc(var(--bar-floor)+3rem)]"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <div>
@@ -44,25 +45,31 @@ function Hero() {
           </Reveal>
 
           <Reveal delay={0.045}>
-            <h1 className="mt-7 font-display text-[length:clamp(2.75rem,8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-t1">
+            <h1 className="mt-5 font-display text-[length:clamp(2.5rem,5.6vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.02em] text-t1">
               Gerardo
               <br />
-              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">Aguilar Barrera</span>
+              <span className="bg-gradient-to-r from-a2 to-ve2 bg-clip-text text-transparent">Aguilar Barrera</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.09}>
-            <p className="mt-5 font-mono text-[13px] tracking-wide text-t2 md:text-sm">
+            <p className="mt-4 font-mono text-[13px] tracking-wide text-t2 md:text-sm">
               Ingeniero en Sistemas Computacionales
             </p>
-            <p className="ey mt-4 !leading-relaxed">Seguridad de Infraestructura · Automatización · Desarrollo con IA</p>
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-base font-medium text-t1 md:text-lg">
+              <span>Seguridad de Infraestructura</span>
+              <span className="text-a" aria-hidden="true">·</span>
+              <span>Automatización</span>
+              <span className="text-a" aria-hidden="true">·</span>
+              <span>Desarrollo con IA</span>
+            </p>
           </Reveal>
 
           <Reveal delay={0.135}>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-t2 md:text-[17px]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-t2 md:text-[17px]">
               Ingeniero en Sistemas Computacionales con especialidad en{' '}
               <strong className="font-semibold text-t1">Seguridad en Infraestructura y Servicios</strong>. En Grupo Ortiz
-              diseño, desarrollo y despliego sistemas internos de automatización que hoy operan en producción, integrados
+              diseño, desarrollo y despliego <strong className="font-semibold text-t1">sistemas internos de automatización que hoy operan en producción</strong>, integrados
               con el ERP <strong className="font-semibold text-t1">NetSuite</strong> y con asistentes de inteligencia
               artificial. Combino hardening, redes y seguridad ofensiva con desarrollo full-stack (FastAPI, PostgreSQL,
               React) y desarrollo con agentes de IA (Claude Code). Trabajo con documentación, trazabilidad y verificación
@@ -70,13 +77,33 @@ function Hero() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.18} className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <Reveal delay={0.18} className="mt-7 flex flex-wrap gap-3">
             <a href="#experiencia" className="btn btn-prim">
               Ver mi experiencia
               <ArrowDown size={15} strokeWidth={1.8} aria-hidden="true" />
             </a>
             <a href="#contacto" className="btn">
               Contactarme
+            </a>
+            <a
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-icon"
+              aria-label="LinkedIn (se abre en una pestaña nueva)"
+              title="LinkedIn"
+            >
+              <LinkedInIcon size={18} />
+            </a>
+            <a
+              href={CONTACT.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-icon"
+              aria-label="GitHub (se abre en una pestaña nueva)"
+              title="GitHub"
+            >
+              <GitHubIcon size={18} />
             </a>
           </Reveal>
         </div>

@@ -5,13 +5,11 @@ import { Badge, Dot, Reveal, SectionHeader } from './ui'
 import { staggerDelay } from '../lib/motion'
 import { usePointerLight } from '../hooks/usePointerLight'
 
-// Los colores de proyecto solo sirven para distinguir uno de otro; no indican estado.
 const PROJECTS = [
   {
     id: 'bruckner',
     name: 'Bruckner OS',
     subtitle: 'Gestión de flota',
-    color: '#22D3EE',
     status: { label: 'Piloto en producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
     featured: true,
@@ -29,7 +27,6 @@ const PROJECTS = [
     id: 'requisiciones',
     name: 'GO Requisiciones',
     subtitle: 'Compras',
-    color: '#34D399',
     status: { label: 'En producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
     tags: ['Hardening', 'Roles y accesos', 'Google Calendar'],
@@ -43,7 +40,6 @@ const PROJECTS = [
     id: 'observatorio',
     name: 'Observatorio IO',
     subtitle: 'Seguimiento de proyectos',
-    color: '#A78BFA',
     status: { label: 'En producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
     tags: ['MCP', 'API con llaves', 'Claude', 'Reportes'],
@@ -57,7 +53,6 @@ const PROJECTS = [
     id: 'vocero',
     name: 'Vocero',
     subtitle: 'Agente de IA para redes sociales',
-    color: '#60A5FA',
     role: 'Desarrollador de IA aplicada · Project Owner',
     tags: ['LLMs', 'API de Meta', 'Human-in-the-loop'],
     points: [
@@ -69,7 +64,6 @@ const PROJECTS = [
     id: 'sacos',
     name: 'SACOS 4.0',
     subtitle: 'Órdenes de producción',
-    color: '#2DD4BF',
     status: { label: 'Piloto en planta', tone: 'gray' },
     role: 'Colaborador de desarrollo',
     tags: ['NetSuite', 'Planeación', 'Estimación de tiempos'],
@@ -96,7 +90,7 @@ function ProjectCard({ project, index, onOpen }) {
       <article className="pcard h-full" onPointerMove={onPointerMove}>
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="flex min-w-0 items-center gap-3">
-            <Dot color={project.color} />
+            <Dot />
             <h3 className="font-display text-xl font-semibold leading-tight tracking-[-0.01em] text-t1">
               {project.name}
             </h3>
@@ -143,7 +137,7 @@ function ProjectDetail({ project }) {
       <ul className="mt-5 space-y-3 text-sm leading-relaxed text-t2">
         {project.points.map((point) => (
           <li key={point} className="flex gap-3">
-            <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full" style={{ background: project.color }} aria-hidden="true" />
+            <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-a" aria-hidden="true" />
             {point}
           </li>
         ))}
@@ -172,7 +166,7 @@ function Experience() {
   return (
     <section id="experiencia" aria-labelledby="experiencia-titulo" className="relative px-5 py-10 sm:px-7 md:py-14">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="01" eyebrow="Grupo Ortiz · 2026 — Presente" title="Experiencia profesional" headingId="experiencia-titulo" tone="cyan" />
+        <SectionHeader index="01" eyebrow="Grupo Ortiz · 2026 — Presente" title="Experiencia profesional" headingId="experiencia-titulo" />
 
         <Reveal className="card card-acc mb-6">
           <div className="flex flex-wrap items-start justify-between gap-3">

@@ -55,7 +55,7 @@ function Navbar() {
               GA
             </span>
             <span className="inline font-display text-[15px] font-bold tracking-[-0.01em] text-t1 nav:hidden min-[1180px]:inline">
-              Gerardo<span className="text-cyan-400">.</span>Aguilar
+              Gerardo<span className="text-a">.</span>Aguilar
             </span>
           </a>
 
