@@ -52,7 +52,7 @@ const COURSES = [
 
 function Certifications() {
   return (
-    <section id="certificaciones" aria-labelledby="certificaciones-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
+    <section id="certificaciones" aria-labelledby="certificaciones-titulo" className="relative px-5 py-10 sm:px-7 md:py-14">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
           index="04"

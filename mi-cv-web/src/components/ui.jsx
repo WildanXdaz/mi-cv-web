@@ -26,7 +26,7 @@ const EYEBROW_TONES = {
 
 export function SectionHeader({ index, eyebrow, title, children, headingId, tone = 'cyan' }) {
   return (
-    <Reveal className="mb-10 max-w-3xl">
+    <Reveal className="mb-8 max-w-3xl">
       <div className="mb-4 flex items-center gap-3">
         <span className="font-mono text-[11px] font-medium tracking-widest text-t3d">{index}</span>
         <span className="h-px w-10 bg-bd3" aria-hidden="true" />

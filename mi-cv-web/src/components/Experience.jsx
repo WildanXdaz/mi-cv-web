@@ -170,7 +170,7 @@ function Experience() {
   }
 
   return (
-    <section id="experiencia" aria-labelledby="experiencia-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
+    <section id="experiencia" aria-labelledby="experiencia-titulo" className="relative px-5 py-10 sm:px-7 md:py-14">
       <div className="mx-auto max-w-6xl">
         <SectionHeader index="01" eyebrow="Grupo Ortiz · 2026 — Presente" title="Experiencia profesional" headingId="experiencia-titulo" tone="cyan" />
 

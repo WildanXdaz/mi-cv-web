@@ -27,7 +27,7 @@ const KPIS = [
 
 function Security() {
   return (
-    <section id="seguridad" aria-labelledby="seguridad-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
+    <section id="seguridad" aria-labelledby="seguridad-titulo" className="relative px-5 py-10 sm:px-7 md:py-14">
       <div className="mx-auto max-w-6xl">
         <SectionHeader index="02" eyebrow="Auditorías · 2026" title="Seguridad ofensiva" headingId="seguridad-titulo" tone="purple" />
 

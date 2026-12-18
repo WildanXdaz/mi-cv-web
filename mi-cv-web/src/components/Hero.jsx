@@ -32,7 +32,7 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative px-5 pb-16 pt-[calc(var(--bar-floor)+2.5rem)] sm:px-7 lg:pt-[calc(var(--bar-floor)+4rem)]"
+      className="relative px-5 pb-6 pt-[calc(var(--bar-floor)+2.5rem)] sm:px-7 lg:pt-[calc(var(--bar-floor)+4rem)]"
     >
       <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
         <div>

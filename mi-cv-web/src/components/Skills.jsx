@@ -48,7 +48,7 @@ const GROUPS = [
 
 function Skills() {
   return (
-    <section id="habilidades" aria-labelledby="habilidades-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
+    <section id="habilidades" aria-labelledby="habilidades-titulo" className="relative px-5 py-10 sm:px-7 md:py-14">
       <div className="mx-auto max-w-6xl">
         <SectionHeader index="05" eyebrow="Competencias" title="Stack técnico" headingId="habilidades-titulo" />
 

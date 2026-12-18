@@ -5,7 +5,7 @@ import { Reveal, SectionHeader } from './ui'
 
 function Footer() {
   return (
-    <footer id="contacto" aria-labelledby="contacto-titulo" className="relative px-5 pb-10 pt-20 sm:px-7 md:pt-24">
+    <footer id="contacto" aria-labelledby="contacto-titulo" className="relative px-5 pb-10 pt-10 sm:px-7 md:pt-14">
       <div className="mx-auto max-w-6xl">
         <SectionHeader index="06" eyebrow="Contacto" title="¿Hablamos?" headingId="contacto-titulo" tone="emerald">
           Si tienes un proyecto de infraestructura, automatización o desarrollo con IA, escríbeme.
