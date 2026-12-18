@@ -1,82 +1,130 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
+import Glass from './Glass'
+import { LENS_BAR, LENS_SHEET } from '../lib/lensPresets'
+import { useActiveSection } from '../hooks/useActiveSection'
+import { usePointerLight } from '../hooks/usePointerLight'
 
 const LINKS = [
-  { href: '#top', label: 'Sobre mí' },
-  { href: '#educacion', label: 'Educación' },
-  { href: '#experiencia', label: 'Experiencia' },
-  { href: '#certificaciones', label: 'IA & Claude' },
-  { href: '#habilidades', label: 'Stack' },
-  { href: '#contacto', label: 'Contacto' },
+  { id: 'top', label: 'Perfil' },
+  { id: 'experiencia', label: 'Experiencia' },
+  { id: 'seguridad', label: 'Seguridad' },
+  { id: 'educacion', label: 'Educación' },
+  { id: 'certificaciones', label: 'Certificaciones' },
+  { id: 'habilidades', label: 'Stack' },
+  { id: 'contacto', label: 'Contacto' },
 ]
+const IDS = LINKS.map((l) => l.id)
 
 function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const active = useActiveSection(IDS)
+  const onPointerMove = usePointerLight()
 
+  // Escape cierra el menú móvil
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    onScroll()
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    if (!open) return undefined
+    const onKey = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Al pasar a escritorio el menú móvil debe quedar cerrado
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 900px)')
+    const onChange = (event) => {
+      if (event.matches) setOpen(false)
+    }
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
   }, [])
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? 'py-3' : 'py-5'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6">
+    <>
+      <header className="bar" onPointerMove={onPointerMove}>
+        <Glass variant="glass-bar" lens={LENS_BAR} />
         <nav
-          className={`flex items-center justify-between rounded-2xl border transition-all duration-500 px-5 py-3 ${
-            scrolled
-              ? 'bg-slate-950/70 border-slate-700/60 backdrop-blur-xl shadow-lg shadow-black/30'
-              : 'bg-transparent border-transparent'
-          }`}
+          aria-label="Principal"
+          className="flex min-h-[var(--bar-h)] items-center justify-between gap-3 px-3 nav:px-4"
         >
-          <a href="#top" className="font-display text-lg font-bold text-slate-100 tracking-tight">
-            Gerardo<span className="text-cyan-400">.</span>Aguilar
+          <a href="#top" className="flex items-center gap-3 rounded-lg" aria-label="Gerardo Aguilar, inicio">
+            <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] border border-o/25 bg-o/10 font-display text-[13px] font-bold tracking-tight text-o2">
+              GA
+            </span>
+            <span className="inline font-display text-[15px] font-bold tracking-[-0.01em] text-t1 nav:hidden min-[1180px]:inline">
+              Gerardo Aguilar
+            </span>
           </a>
 
-          <div className="hidden md:flex items-center gap-1">
-            {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-4 py-2 text-sm font-medium text-slate-400 hover:text-cyan-300 rounded-lg hover:bg-white/5 transition-colors duration-300"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          <ul className="hidden items-center gap-0.5 nav:flex">
+            {LINKS.map((link) => {
+              const isActive = active === link.id
+              return (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative block rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                      isActive ? 'text-o2' : 'text-t2 hover:text-t1'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute inset-0 rounded-[10px] bg-o/12 ring-1 ring-o/30"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative">{link.label}</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
 
           <button
+            type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label="Abrir menú"
-            className="md:hidden text-slate-300 p-2 rounded-lg hover:bg-white/5"
+            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            className="grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-[10px] border border-bd2 bg-s2/70 text-t1 nav:hidden"
           >
-            <span className="block w-5 h-0.5 bg-current mb-1.5" />
-            <span className="block w-5 h-0.5 bg-current mb-1.5" />
-            <span className="block w-5 h-0.5 bg-current" />
+            {open ? <X size={17} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={17} strokeWidth={1.8} aria-hidden="true" />}
           </button>
         </nav>
+        <span className="bar-light" aria-hidden="true" />
+      </header>
 
-        {open && (
-          <div className="md:hidden mt-3 rounded-2xl border border-slate-700/60 bg-slate-950/90 backdrop-blur-xl p-3 flex flex-col gap-1">
-            {LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="px-4 py-3 text-sm font-medium text-slate-300 hover:text-cyan-300 rounded-lg hover:bg-white/5 transition-colors duration-300"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-        )}
+      {open && <button type="button" tabIndex={-1} aria-hidden="true" className="sheet-backdrop nav:hidden" onClick={() => setOpen(false)} />}
+      <div id="menu-movil" className="sheet nav:hidden" data-open={open}>
+        <Glass variant="glass-sheet" lens={LENS_SHEET} />
+        <ul className="relative flex flex-col gap-1 p-2">
+          {LINKS.map((link) => {
+            const isActive = active === link.id
+            return (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  onClick={() => setOpen(false)}
+                  tabIndex={open ? 0 : -1}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`block rounded-[10px] px-4 py-3 text-sm font-medium transition-colors duration-200 ${
+                    isActive ? 'bg-o/12 text-o2 ring-1 ring-o/30' : 'text-t2 hover:bg-white/5 hover:text-t1'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-    </header>
+    </>
   )
 }
 

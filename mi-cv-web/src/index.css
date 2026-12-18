@@ -1,47 +1,698 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* Centro de mando oscuro, un solo color de marca (naranja) y verde,   */
+/* ámbar y rojo reservados para estados.                               */
+/* ------------------------------------------------------------------ */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* superficies: cada nivel un poco más claro que el anterior */
+  --color-bg: #07070a;
+  --color-s1: #0e0e12;
+  --color-s2: #14141a;
+  --color-s3: #1c1c23;
+  --color-s4: #26262e;
+
+  /* bordes */
+  --color-bd: rgba(255, 255, 255, 0.07);
+  --color-bd2: rgba(255, 255, 255, 0.12);
+  --color-bd3: rgba(255, 255, 255, 0.2);
+
+  /* texto: t3 es solo decorativo, no se usa para leer */
+  --color-t1: #f5f5f7;
+  --color-t2: #a6a6b0;
+  --color-t3d: #8e8e99;
+  --color-t3: #5e5e68;
+
+  /* marca */
+  --color-o: #fb670b;
+  --color-o2: #ff8a3d;
+
+  /* estados: base y claro */
+  --color-ve: #00a36e;
+  --color-ve2: #2dd4a0;
+  --color-am: #d97706;
+  --color-am2: #f5a524;
+  --color-ro: #e53e3e;
+  --color-ro2: #ff6b6b;
+
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --radius-small: 8px;
+
+  --ease-go: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* cambio principal: el menú pasa a ser un panel móvil */
+  --breakpoint-nav: 900px;
 }
 
+:root {
+  color-scheme: dark;
+
+  --bar-gap: 12px;
+  --bar-h: 56px;
+  --bar-floor: calc(var(--bar-gap) + var(--bar-h));
+
+  --mo-fast: 120ms;
+  --mo-normal: 200ms;
+  --mo-slow: 420ms;
+  --mo-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --vv-r: 38px;
+  --vv-canto: 26px;
+  --vv-placa: 20px;
+  --vv-margin: 20px;
+}
+
+@media (max-width: 899.98px) {
+  :root {
+    --bar-gap: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --vv-r: 26px;
+    --vv-canto: 10px;
+    --vv-placa: 17px;
+    --vv-margin: 8px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 html {
+  background-color: var(--color-bg);
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-s3) var(--color-bg);
 }
 
 body {
-  background-color: #05070d;
+  background: transparent;
+  color: var(--color-t2);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(251, 103, 11, 0.3);
+  color: var(--color-t1);
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #05070d;
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #164e63;
+  background: var(--color-s3);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0891b2;
+  background: var(--color-s4);
 }
 
-@keyframes aurora {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(4%, -6%) scale(1.08); }
-  66% { transform: translate(-4%, 4%) scale(0.95); }
-}
-.animate-aurora {
-  animation: aurora 22s ease-in-out infinite;
+/* El foco siempre se ve */
+:focus-visible {
+  outline: 2px solid var(--color-o);
+  outline-offset: 2px;
 }
 
-@keyframes grid-fade {
-  0% { opacity: 0.25; }
-  50% { opacity: 0.5; }
-  100% { opacity: 0.25; }
+section[id],
+footer[id] {
+  scroll-margin-top: calc(var(--bar-floor) + 12px);
 }
-.animate-grid-fade {
-  animation: grid-fade 8s ease-in-out infinite;
+
+/* ------------------------------------------------------------------ */
+/* Fondo: fijo y sin animación (la lente se recalcula si lo de detrás  */
+/* cambia en cada cuadro)                                              */
+/* ------------------------------------------------------------------ */
+.bg-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 36rem at 6% -8%, rgba(251, 103, 11, 0.17), transparent 68%),
+    radial-gradient(54rem 34rem at 104% 108%, rgba(255, 143, 60, 0.09), transparent 68%);
+}
+.bg-field::before {
+  content: "";
+  position: absolute;
+  top: -16rem;
+  right: -10rem;
+  width: 42rem;
+  height: 42rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(251, 103, 11, 0.15), transparent);
+}
+.bg-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Liquid glass: solo en lo que flota (barra, menú, ventanas, botón).  */
+/* Nunca en tarjetas ni tablas.                                        */
+/* ------------------------------------------------------------------ */
+.glass {
+  --vidrio: rgba(40, 39, 37, 0.58);
+  --vidrio-blur: 22px;
+  --vidrio-luz: rgba(255, 255, 255, 0.16);
+  --vidrio-sombra: rgba(0, 0, 0, 0.3);
+  --vidrio-aro: rgba(255, 255, 255, 0.09);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(var(--vidrio-blur)) saturate(175%);
+  backdrop-filter: blur(var(--vidrio-blur)) saturate(175%);
+  box-shadow:
+    inset 0 1px 0 var(--vidrio-luz),
+    inset 0 -1px 0 var(--vidrio-sombra),
+    inset 0 0 0 1px var(--vidrio-aro),
+    0 18px 40px -20px rgba(0, 0, 0, 0.7),
+    0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* El cristal va en su propia capa vacía, detrás del contenido */
+.glass-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.glass-bar {
+  --vidrio: rgba(38, 37, 35, 0.16);
+  --vidrio-blur: 10px;
+  --vidrio-luz: rgba(255, 255, 255, 0.24);
+  --vidrio-aro: rgba(255, 255, 255, 0.12);
+}
+.glass-sheet {
+  --vidrio: rgba(38, 37, 35, 0.16);
+  --vidrio-blur: 14px;
+  --vidrio-luz: rgba(255, 255, 255, 0.3);
+  --vidrio-aro: rgba(255, 255, 255, 0.14);
+}
+.glass-window {
+  --vidrio: rgba(38, 37, 35, 0.16);
+  --vidrio-blur: 14px;
+  --vidrio-luz: rgba(255, 255, 255, 0.3);
+  --vidrio-aro: rgba(255, 255, 255, 0.14);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--color-s2);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass[data-lens] {
+    background: var(--color-s2) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* ---- Barra superior ---- */
+.bar {
+  position: fixed;
+  top: var(--bar-gap);
+  left: var(--bar-gap);
+  right: var(--bar-gap);
+  z-index: 50;
+  margin-inline: auto;
+  max-width: 72rem;
+  min-height: var(--bar-h);
+  border-radius: 18px;
+  isolation: isolate;
+  background: none;
+}
+/* Los textos sobre un cristal casi transparente llevan sombra */
+.bar a,
+.bar button {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+/* El filo naranja de abajo sigue al cursor */
+.bar-light {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--mo-normal) var(--ease-go);
+  background: radial-gradient(
+    120px 2px at var(--lx, 50%) 50%,
+    rgba(255, 138, 61, 0.95),
+    rgba(251, 103, 11, 0.5) 45%,
+    transparent 100%
+  );
+}
+@media (hover: hover) {
+  .bar:hover .bar-light {
+    opacity: 1;
+  }
+}
+
+/* ---- Menú móvil (hasta 900 px): encima del contenido, con su cristal ---- */
+.sheet {
+  position: fixed;
+  top: calc(var(--bar-floor) + 8px);
+  left: var(--bar-gap);
+  right: var(--bar-gap);
+  z-index: 49;
+  margin-left: auto;
+  max-width: 24rem;
+  padding: 15px;
+  border-radius: 28px;
+  isolation: isolate;
+  background: none;
+  visibility: hidden;
+  transform: translateY(-14px);
+  transition:
+    transform 0.3s var(--ease-go),
+    visibility 0s linear 0.3s;
+}
+.sheet[data-open="true"] {
+  visibility: visible;
+  transform: none;
+  transition:
+    transform 0.3s var(--ease-go),
+    visibility 0s;
+}
+/* placa opaca a 15 px del borde: el texto se lee y el cristal se ve en el borde */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  z-index: -1;
+  border-radius: 14px;
+  background: rgb(12, 12, 16);
+}
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgba(4, 4, 7, 0.3);
+}
+
+/* ---- Botón flotante ---- */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  isolation: isolate;
+  background: none;
+  color: var(--color-t1);
+  border: 0;
+  cursor: pointer;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    transform 0.4s var(--ease-go),
+    visibility 0s linear 0.4s;
+}
+.fab[data-visible="true"] {
+  visibility: visible;
+  transform: none;
+  transition:
+    transform 0.4s var(--ease-go),
+    visibility 0s;
+}
+.fab:active {
+  transform: scale(0.96);
+}
+
+/* ---- Ventanas ---- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: var(--vv-margin);
+}
+.modal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 7, 0.3);
+  animation: fade-in 0.35s var(--ease-go) both;
+}
+.modal[data-state="closed"]::before {
+  animation: fade-out var(--mo-normal) var(--mo-exit) both;
+}
+/* La tarjeta se mueve solo con transform: animar su opacidad apagaría el cristal */
+.modal-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: min(772px, 100%);
+  max-height: 100%;
+  padding: var(--vv-canto);
+  border-radius: var(--vv-r);
+  background: none;
+  overflow: visible;
+  outline: none;
+  animation: modal-in 0.5s var(--ease-go) both;
+}
+.modal[data-state="closed"] .modal-card {
+  animation: modal-out var(--mo-normal) var(--mo-exit) both;
+}
+.modal-card::after {
+  content: "";
+  position: absolute;
+  inset: var(--vv-canto);
+  z-index: -1;
+  border-radius: var(--vv-placa);
+  background: rgb(12, 12, 16);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.6);
+  animation: fade-in 0.35s var(--ease-go) both;
+}
+.modal[data-state="closed"] .modal-card::after,
+.modal[data-state="closed"] .modal-card > * {
+  animation: fade-out var(--mo-normal) var(--mo-exit) both;
+}
+.modal-head,
+.modal-body {
+  position: relative;
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 0;
+}
+.modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 22px 22px;
+}
+@media (max-width: 760px) {
+  .modal-head {
+    padding: 16px 16px 0;
+  }
+  .modal-body {
+    padding: 12px 16px 18px;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    transform: translateY(22px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes modal-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(12px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Componentes                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Sobretítulo: una a tres palabras en mayúsculas */
+.ey {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-o2);
+}
+
+.card {
+  position: relative;
+  padding: 20px 22px;
+  border: 1px solid var(--color-bd);
+  border-radius: var(--radius-card);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 40%),
+    var(--color-s1);
+}
+/* tarjeta con acento: línea naranja de 2 px arriba */
+.card-acc::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--color-o), var(--color-o2) 55%, transparent);
+}
+
+/* tarjeta de proyecto: sube al pasar el cursor y un brillo la sigue */
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid var(--color-bd);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, var(--color-s2), var(--color-s1));
+  transition:
+    transform var(--mo-normal) var(--ease-go),
+    border-color var(--mo-normal) var(--ease-go),
+    box-shadow var(--mo-normal) var(--ease-go);
+}
+.pcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--mo-normal) var(--ease-go);
+  background: radial-gradient(
+    260px 180px at var(--lx, 50%) var(--ly, 0%),
+    rgba(251, 103, 11, 0.12),
+    transparent 70%
+  );
+}
+@media (hover: hover) {
+  .pcard:hover {
+    transform: translateY(-3px);
+    border-color: rgba(251, 103, 11, 0.35);
+    box-shadow: 0 14px 34px -14px rgba(251, 103, 11, 0.3);
+  }
+  .pcard:hover::before {
+    opacity: 1;
+  }
+}
+.pcard:has(:focus-visible) {
+  outline: 2px solid var(--color-o);
+  outline-offset: 2px;
+}
+.pcard .pcard-open:focus-visible {
+  outline: none;
+}
+/* toda la tarjeta se abre con un clic o con el teclado */
+.pcard-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  --tone: var(--color-t2);
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.badge-gray {
+  background: rgba(255, 255, 255, 0.08);
+}
+.badge-green {
+  --tone: var(--color-ve2);
+}
+.badge-amber {
+  --tone: var(--color-am2);
+}
+.badge-red {
+  --tone: var(--color-ro2);
+}
+.badge-orange {
+  --tone: var(--color-o2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid var(--color-bd2);
+  border-radius: 20px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-t2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-bd2);
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-t1);
+  background: var(--color-s2);
+  cursor: pointer;
+  transition:
+    border-color var(--mo-fast) var(--ease-go),
+    transform var(--mo-fast) var(--ease-go),
+    box-shadow var(--mo-normal) var(--ease-go);
+}
+.btn:hover {
+  border-color: var(--color-o);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+/* La acción principal. Texto oscuro: el blanco sobre naranja no llega al contraste mínimo. */
+.btn-prim {
+  border-color: transparent;
+  color: var(--color-bg);
+  background: linear-gradient(135deg, var(--color-o2), var(--color-o));
+  box-shadow: 0 8px 24px -8px rgba(251, 103, 11, 0.6);
+}
+.btn-prim:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 30px -8px rgba(251, 103, 11, 0.75);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-t2);
+  border-color: var(--color-bd);
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+/* cifras */
+.kpi-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-t3d);
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-t1);
+}
+.kpi-sub {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--color-t3d);
+}
+
+/* punto de color para identificar un proyecto */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c, var(--color-o));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c, var(--color-o)) 55%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Preferencias de la persona                                          */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
 }
