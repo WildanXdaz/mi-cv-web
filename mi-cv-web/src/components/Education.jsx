@@ -26,12 +26,12 @@ function Education() {
   return (
     <section id="educacion" aria-labelledby="educacion-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="03" eyebrow="Formación" title="Educación" headingId="educacion-titulo" />
+        <SectionHeader index="03" eyebrow="Formación" title="Educación" headingId="educacion-titulo" tone="emerald" />
 
         <div className="grid gap-3.5 lg:grid-cols-[1fr_1.1fr]">
           <Reveal className="card card-acc">
             <h3 className="flex items-center gap-2 font-display text-[15px] font-bold text-t1">
-              <GraduationCap size={17} strokeWidth={1.8} aria-hidden="true" className="text-o2" />
+              <GraduationCap size={17} strokeWidth={1.8} aria-hidden="true" className="text-a2" />
               Instituto Tecnológico de Morelia
             </h3>
 
@@ -39,7 +39,7 @@ function Education() {
               {FORMACION.map((item) => (
                 <li key={item.title} className="relative">
                   <span
-                    className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-o ring-4 ring-s1"
+                    className="absolute -left-[31px] top-1.5 h-2.5 w-2.5 rounded-full bg-a2 ring-4 ring-s1"
                     aria-hidden="true"
                   />
                   <span className="font-mono text-xs text-t3d">{item.range}</span>
@@ -55,7 +55,7 @@ function Education() {
               return (
                 <Reveal key={p.title} delay={staggerDelay(i + 1)} className="card">
                   <div className="flex items-start gap-3.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-o/25 bg-o/10 text-o2">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-a/25 bg-a/10 text-a2">
                       <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <div>

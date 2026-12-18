@@ -29,7 +29,7 @@ function Security() {
   return (
     <section id="seguridad" aria-labelledby="seguridad-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="02" eyebrow="Auditorías · 2026" title="Seguridad ofensiva" headingId="seguridad-titulo" />
+        <SectionHeader index="02" eyebrow="Auditorías · 2026" title="Seguridad ofensiva" headingId="seguridad-titulo" tone="purple" />
 
         <div className="grid gap-3.5 lg:grid-cols-2">
           <div className="grid gap-3.5">
@@ -38,7 +38,7 @@ function Security() {
               return (
                 <Reveal key={p.title} delay={staggerDelay(i)} className="card">
                   <div className="flex items-start gap-3.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-o/25 bg-o/10 text-o2">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-a/25 bg-a/10 text-a2">
                       <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <div>
@@ -53,7 +53,7 @@ function Security() {
 
           <Reveal delay={0.09} className="card card-acc">
             <div className="flex items-start gap-3.5">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-o/25 bg-o/10 text-o2">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] border border-a/25 bg-a/10 text-a2">
                 <Crosshair size={19} strokeWidth={1.8} aria-hidden="true" />
               </span>
               <div>

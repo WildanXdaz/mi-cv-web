@@ -51,11 +51,11 @@ function Navbar() {
           className="flex min-h-[var(--bar-h)] items-center justify-between gap-3 px-3 nav:px-4"
         >
           <a href="#top" className="flex items-center gap-3 rounded-lg" aria-label="Gerardo Aguilar, inicio">
-            <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] border border-o/25 bg-o/10 font-display text-[13px] font-bold tracking-tight text-o2">
+            <span className="grid h-[34px] w-[34px] place-items-center rounded-[10px] border border-a/30 bg-bg/70 font-display text-[13px] font-bold tracking-tight text-a2">
               GA
             </span>
             <span className="inline font-display text-[15px] font-bold tracking-[-0.01em] text-t1 nav:hidden min-[1180px]:inline">
-              Gerardo Aguilar
+              Gerardo<span className="text-cyan-400">.</span>Aguilar
             </span>
           </a>
 
@@ -68,14 +68,14 @@ function Navbar() {
                     href={`#${link.id}`}
                     aria-current={isActive ? 'true' : undefined}
                     className={`relative block rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors duration-200 ${
-                      isActive ? 'text-o2' : 'text-t2 hover:text-t1'
+                      isActive ? 'text-a2' : 'bg-bg/30 text-t2 hover:text-t1'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
                         transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 rounded-[10px] bg-o/12 ring-1 ring-o/30"
+                        className="absolute inset-0 rounded-[10px] bg-a/12 ring-1 ring-a/30"
                         aria-hidden="true"
                       />
                     )}
@@ -114,7 +114,7 @@ function Navbar() {
                   tabIndex={open ? 0 : -1}
                   aria-current={isActive ? 'true' : undefined}
                   className={`block rounded-[10px] px-4 py-3 text-sm font-medium transition-colors duration-200 ${
-                    isActive ? 'bg-o/12 text-o2 ring-1 ring-o/30' : 'text-t2 hover:bg-white/5 hover:text-t1'
+                    isActive ? 'bg-a/12 text-a2 ring-1 ring-a/30' : 'text-t2 hover:bg-white/5 hover:text-t1'
                   }`}
                 >
                   {link.label}

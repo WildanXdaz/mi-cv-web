@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import Glass from './Glass'
-import { LENS_SHEET } from '../lib/lensPresets'
+import { LENS_FAB } from '../lib/lensPresets'
 
 // Botón flotante de cristal. Aparece y desaparece solo con transform + visibility:
 // animar la opacidad del contenedor apagaría el cristal.
@@ -25,7 +25,7 @@ function BackToTop() {
       title="Volver arriba"
       onClick={() => window.scrollTo({ top: 0 })}
     >
-      <Glass variant="glass-sheet" lens={LENS_SHEET} />
+      <Glass variant="glass-sheet" lens={LENS_FAB} />
       <ArrowUp size={18} strokeWidth={1.8} aria-hidden="true" className="relative drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]" />
     </button>
   )

@@ -19,7 +19,7 @@ function FichaRow({ icon, label, children }) {
   const Icon = icon
   return (
     <div className="flex gap-3 py-3 first:pt-0 last:pb-0">
-      <Icon size={16} strokeWidth={1.8} aria-hidden="true" className="mt-0.5 shrink-0 text-o2" />
+      <Icon size={16} strokeWidth={1.8} aria-hidden="true" className="mt-0.5 shrink-0 text-a2" />
       <div className="min-w-0">
         <dt className="kpi-label">{label}</dt>
         <dd className="mt-1.5 text-sm leading-snug text-t1">{children}</dd>
@@ -47,7 +47,7 @@ function Hero() {
             <h1 className="mt-7 font-display text-[length:clamp(2.75rem,8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-t1">
               Gerardo
               <br />
-              <span className="bg-gradient-to-r from-o2 to-o bg-clip-text text-transparent">Aguilar Barrera</span>
+              <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">Aguilar Barrera</span>
             </h1>
           </Reveal>
 

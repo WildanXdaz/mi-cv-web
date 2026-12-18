@@ -17,13 +17,22 @@ export function Reveal({ children, delay = 0, y = 12, className, ...rest }) {
   )
 }
 
-export function SectionHeader({ index, eyebrow, title, children, headingId }) {
+const EYEBROW_TONES = {
+  cyan: '#22d3ee',
+  emerald: '#34d399',
+  purple: '#a78bfa',
+  orange: '#fb923c',
+}
+
+export function SectionHeader({ index, eyebrow, title, children, headingId, tone = 'cyan' }) {
   return (
     <Reveal className="mb-10 max-w-3xl">
       <div className="mb-4 flex items-center gap-3">
         <span className="font-mono text-[11px] font-medium tracking-widest text-t3d">{index}</span>
         <span className="h-px w-10 bg-bd3" aria-hidden="true" />
-        <span className="ey">{eyebrow}</span>
+        <span className="ey" style={{ '--ey': EYEBROW_TONES[tone] }}>
+          {eyebrow}
+        </span>
       </div>
       <h2
         id={headingId}

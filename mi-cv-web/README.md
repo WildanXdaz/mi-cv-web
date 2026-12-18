@@ -13,7 +13,7 @@ npm run build
 
 ## Diseño
 
-- **Centro de mando oscuro** con un solo color de marca (naranja); verde, ámbar y rojo se reservan para estados.
+- **Centro de mando oscuro** sobre `#05070d` con acento cian y esmeralda / morado de apoyo; verde, ámbar y rojo se reservan para estados.
 - **Liquid glass** solo en lo que flota: barra de navegación, menú móvil, ventanas y el botón flotante.
   Las tarjetas son sólidas. La refracción (`src/lib/liquidGlass.js`) funciona en navegadores Chromium;
   en el resto, y con `prefers-reduced-transparency`, queda un cristal esmerilado solo con CSS.

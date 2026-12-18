@@ -11,11 +11,11 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* superficies: cada nivel un poco más claro que el anterior */
-  --color-bg: #07070a;
-  --color-s1: #0e0e12;
-  --color-s2: #14141a;
-  --color-s3: #1c1c23;
-  --color-s4: #26262e;
+  --color-bg: #05070d;
+  --color-s1: #0b0f19;
+  --color-s2: #101522;
+  --color-s3: #171d2c;
+  --color-s4: #212838;
 
   /* bordes */
   --color-bd: rgba(255, 255, 255, 0.07);
@@ -23,14 +23,14 @@
   --color-bd3: rgba(255, 255, 255, 0.2);
 
   /* texto: t3 es solo decorativo, no se usa para leer */
-  --color-t1: #f5f5f7;
-  --color-t2: #a6a6b0;
-  --color-t3d: #8e8e99;
-  --color-t3: #5e5e68;
+  --color-t1: #f1f5f9;
+  --color-t2: #94a3b8;
+  --color-t3d: #7b8aa0;
+  --color-t3: #475569;
 
-  /* marca */
-  --color-o: #fb670b;
-  --color-o2: #ff8a3d;
+  /* acento: cian (base) y cian claro (textos e iconos) */
+  --color-a: #06b6d4;
+  --color-a2: #22d3ee;
 
   /* estados: base y claro */
   --color-ve: #00a36e;
@@ -63,7 +63,7 @@
   --mo-exit: cubic-bezier(0.4, 0, 1, 1);
 
   --vv-r: 38px;
-  --vv-canto: 26px;
+  --vv-canto: 30px;
   --vv-placa: 20px;
   --vv-margin: 20px;
 }
@@ -90,7 +90,7 @@ html {
   background-color: var(--color-bg);
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
-  scrollbar-color: var(--color-s3) var(--color-bg);
+  scrollbar-color: #164e63 var(--color-bg);
 }
 
 body {
@@ -102,7 +102,7 @@ body {
 }
 
 ::selection {
-  background: rgba(251, 103, 11, 0.3);
+  background: rgba(6, 182, 212, 0.3);
   color: var(--color-t1);
 }
 
@@ -113,16 +113,16 @@ body {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-s3);
+  background: #164e63;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-s4);
+  background: #0891b2;
 }
 
 /* El foco siempre se ve */
 :focus-visible {
-  outline: 2px solid var(--color-o);
+  outline: 2px solid var(--color-a);
   outline-offset: 2px;
 }
 
@@ -142,8 +142,9 @@ footer[id] {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(60rem 36rem at 6% -8%, rgba(251, 103, 11, 0.17), transparent 68%),
-    radial-gradient(54rem 34rem at 104% 108%, rgba(255, 143, 60, 0.09), transparent 68%);
+    radial-gradient(60rem 36rem at 6% -8%, rgba(6, 182, 212, 0.2), transparent 68%),
+    radial-gradient(50rem 34rem at 104% 38%, rgba(16, 185, 129, 0.12), transparent 68%),
+    radial-gradient(48rem 32rem at 18% 112%, rgba(168, 85, 247, 0.11), transparent 68%);
 }
 .bg-field::before {
   content: "";
@@ -153,16 +154,16 @@ footer[id] {
   width: 42rem;
   height: 42rem;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(251, 103, 11, 0.15), transparent);
+  background: radial-gradient(closest-side, rgba(6, 182, 212, 0.1), transparent);
 }
 .bg-field::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 0%, transparent 100%);
 }
@@ -172,7 +173,7 @@ footer[id] {
 /* Nunca en tarjetas ni tablas.                                        */
 /* ------------------------------------------------------------------ */
 .glass {
-  --vidrio: rgba(40, 39, 37, 0.58);
+  --vidrio: rgba(15, 23, 42, 0.36);
   --vidrio-blur: 22px;
   --vidrio-luz: rgba(255, 255, 255, 0.16);
   --vidrio-sombra: rgba(0, 0, 0, 0.3);
@@ -198,22 +199,22 @@ footer[id] {
 }
 
 .glass-bar {
-  --vidrio: rgba(38, 37, 35, 0.16);
-  --vidrio-blur: 10px;
-  --vidrio-luz: rgba(255, 255, 255, 0.24);
-  --vidrio-aro: rgba(255, 255, 255, 0.12);
+  --vidrio: rgba(15, 23, 42, 0.07);
+  --vidrio-blur: 5px;
+  --vidrio-luz: rgba(255, 255, 255, 0.3);
+  --vidrio-aro: rgba(255, 255, 255, 0.16);
 }
 .glass-sheet {
-  --vidrio: rgba(38, 37, 35, 0.16);
-  --vidrio-blur: 14px;
-  --vidrio-luz: rgba(255, 255, 255, 0.3);
-  --vidrio-aro: rgba(255, 255, 255, 0.14);
+  --vidrio: rgba(15, 23, 42, 0.06);
+  --vidrio-blur: 6px;
+  --vidrio-luz: rgba(255, 255, 255, 0.34);
+  --vidrio-aro: rgba(255, 255, 255, 0.18);
 }
 .glass-window {
-  --vidrio: rgba(38, 37, 35, 0.16);
-  --vidrio-blur: 14px;
-  --vidrio-luz: rgba(255, 255, 255, 0.3);
-  --vidrio-aro: rgba(255, 255, 255, 0.14);
+  --vidrio: rgba(15, 23, 42, 0.05);
+  --vidrio-blur: 6px;
+  --vidrio-luz: rgba(255, 255, 255, 0.34);
+  --vidrio-aro: rgba(255, 255, 255, 0.18);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -247,7 +248,7 @@ footer[id] {
 /* Los textos sobre un cristal casi transparente llevan sombra */
 .bar a,
 .bar button {
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 1px 12px rgba(0, 0, 0, 0.8);
 }
 /* El filo naranja de abajo sigue al cursor */
 .bar-light {
@@ -261,8 +262,8 @@ footer[id] {
   transition: opacity var(--mo-normal) var(--ease-go);
   background: radial-gradient(
     120px 2px at var(--lx, 50%) 50%,
-    rgba(255, 138, 61, 0.95),
-    rgba(251, 103, 11, 0.5) 45%,
+    rgba(34, 211, 238, 0.95),
+    rgba(6, 182, 212, 0.5) 45%,
     transparent 100%
   );
 }
@@ -305,7 +306,7 @@ footer[id] {
   inset: 15px;
   z-index: -1;
   border-radius: 14px;
-  background: rgb(12, 12, 16);
+  background: rgb(8, 11, 19);
 }
 .sheet-backdrop {
   position: fixed;
@@ -390,7 +391,7 @@ footer[id] {
   inset: var(--vv-canto);
   z-index: -1;
   border-radius: var(--vv-placa);
-  background: rgb(12, 12, 16);
+  background: rgb(8, 11, 19);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.6);
   animation: fade-in 0.35s var(--ease-go) both;
@@ -470,7 +471,7 @@ footer[id] {
   line-height: 1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-o2);
+  color: var(--ey, var(--color-a2));
 }
 
 .card {
@@ -491,7 +492,7 @@ footer[id] {
   right: 22px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--color-o), var(--color-o2) 55%, transparent);
+  background: linear-gradient(90deg, var(--color-a), #10b981 60%, transparent);
 }
 
 /* tarjeta de proyecto: sube al pasar el cursor y un brillo la sigue */
@@ -518,22 +519,36 @@ footer[id] {
   transition: opacity var(--mo-normal) var(--ease-go);
   background: radial-gradient(
     260px 180px at var(--lx, 50%) var(--ly, 0%),
-    rgba(251, 103, 11, 0.12),
+    rgba(6, 182, 212, 0.12),
     transparent 70%
   );
 }
 @media (hover: hover) {
   .pcard:hover {
     transform: translateY(-3px);
-    border-color: rgba(251, 103, 11, 0.35);
-    box-shadow: 0 14px 34px -14px rgba(251, 103, 11, 0.3);
+    border-color: rgba(6, 182, 212, 0.35);
+    box-shadow: 0 14px 34px -14px rgba(6, 182, 212, 0.3);
   }
   .pcard:hover::before {
     opacity: 1;
   }
 }
+@media (hover: hover) {
+  .pcard-warm:hover {
+    border-color: rgba(251, 146, 60, 0.4);
+    box-shadow: 0 14px 34px -14px rgba(251, 146, 60, 0.28);
+  }
+  .pcard-warm::before {
+    background: radial-gradient(
+      260px 180px at var(--lx, 50%) var(--ly, 0%),
+      rgba(251, 146, 60, 0.1),
+      rgba(168, 85, 247, 0.05) 45%,
+      transparent 72%
+    );
+  }
+}
 .pcard:has(:focus-visible) {
-  outline: 2px solid var(--color-o);
+  outline: 2px solid var(--color-a);
   outline-offset: 2px;
 }
 .pcard .pcard-open:focus-visible {
@@ -576,9 +591,6 @@ footer[id] {
 .badge-red {
   --tone: var(--color-ro2);
 }
-.badge-orange {
-  --tone: var(--color-o2);
-}
 
 .chip {
   display: inline-flex;
@@ -616,7 +628,7 @@ footer[id] {
     box-shadow var(--mo-normal) var(--ease-go);
 }
 .btn:hover {
-  border-color: var(--color-o);
+  border-color: var(--color-a);
 }
 .btn:active {
   transform: translateY(1px);
@@ -624,13 +636,13 @@ footer[id] {
 /* La acción principal. Texto oscuro: el blanco sobre naranja no llega al contraste mínimo. */
 .btn-prim {
   border-color: transparent;
-  color: var(--color-bg);
-  background: linear-gradient(135deg, var(--color-o2), var(--color-o));
-  box-shadow: 0 8px 24px -8px rgba(251, 103, 11, 0.6);
+  color: #020617;
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+  box-shadow: 0 8px 24px -8px rgba(6, 182, 212, 0.6);
 }
 .btn-prim:hover {
   border-color: transparent;
-  box-shadow: 0 10px 30px -8px rgba(251, 103, 11, 0.75);
+  box-shadow: 0 10px 30px -8px rgba(6, 182, 212, 0.75);
 }
 .btn-ghost {
   background: transparent;
@@ -675,8 +687,8 @@ footer[id] {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--c, var(--color-o));
-  box-shadow: 0 0 12px color-mix(in srgb, var(--c, var(--color-o)) 55%, transparent);
+  background: var(--c, var(--color-a));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c, var(--color-a)) 55%, transparent);
 }
 
 /* ------------------------------------------------------------------ */

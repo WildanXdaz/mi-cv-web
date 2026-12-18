@@ -11,7 +11,7 @@ const PROJECTS = [
     id: 'bruckner',
     name: 'Bruckner OS',
     subtitle: 'Gestión de flota',
-    color: '#FB670B',
+    color: '#22D3EE',
     status: { label: 'Piloto en producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
     featured: true,
@@ -29,7 +29,7 @@ const PROJECTS = [
     id: 'requisiciones',
     name: 'GO Requisiciones',
     subtitle: 'Compras',
-    color: '#14B8A6',
+    color: '#34D399',
     status: { label: 'En producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
     tags: ['Hardening', 'Roles y accesos', 'Google Calendar'],
@@ -43,7 +43,7 @@ const PROJECTS = [
     id: 'observatorio',
     name: 'Observatorio IO',
     subtitle: 'Seguimiento de proyectos',
-    color: '#38BDF8',
+    color: '#A78BFA',
     status: { label: 'En producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
     tags: ['MCP', 'API con llaves', 'Claude', 'Reportes'],
@@ -57,7 +57,7 @@ const PROJECTS = [
     id: 'vocero',
     name: 'Vocero',
     subtitle: 'Agente de IA para redes sociales',
-    color: '#A78BFA',
+    color: '#60A5FA',
     role: 'Desarrollador de IA aplicada · Project Owner',
     tags: ['LLMs', 'API de Meta', 'Human-in-the-loop'],
     points: [
@@ -69,7 +69,7 @@ const PROJECTS = [
     id: 'sacos',
     name: 'SACOS 4.0',
     subtitle: 'Órdenes de producción',
-    color: '#00A36E',
+    color: '#2DD4BF',
     status: { label: 'Piloto en planta', tone: 'gray' },
     role: 'Colaborador de desarrollo',
     tags: ['NetSuite', 'Planeación', 'Estimación de tiempos'],
@@ -104,7 +104,7 @@ function ProjectCard({ project, index, onOpen }) {
           {project.status && <Badge tone={project.status.tone}>{project.status.label}</Badge>}
         </div>
         <p className="mt-1.5 pl-[22px] text-[13px] text-t3d">{project.subtitle}</p>
-        <p className="mt-4 font-mono text-xs tracking-wide text-o2">{project.role}</p>
+        <p className="mt-4 font-mono text-xs tracking-wide text-a2">{project.role}</p>
 
         <p className="mt-4 text-sm leading-relaxed text-t2">{project.points[0]}</p>
 
@@ -120,7 +120,7 @@ function ProjectCard({ project, index, onOpen }) {
           type="button"
           onClick={() => onOpen(project)}
           aria-haspopup="dialog"
-          className="pcard-open mt-6 inline-flex cursor-pointer items-center gap-1.5 self-start text-[13px] font-semibold text-t1 transition-colors hover:text-o2"
+          className="pcard-open mt-6 inline-flex cursor-pointer items-center gap-1.5 self-start text-[13px] font-semibold text-t1 transition-colors hover:text-a2"
         >
           Ver detalle
           <span className="sr-only"> de {project.name}</span>
@@ -136,7 +136,7 @@ function ProjectDetail({ project }) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <p className="font-mono text-xs tracking-wide text-o2">{project.role}</p>
+        <p className="font-mono text-xs tracking-wide text-a2">{project.role}</p>
         {project.status && <Badge tone={project.status.tone}>{project.status.label}</Badge>}
       </div>
 
@@ -172,7 +172,7 @@ function Experience() {
   return (
     <section id="experiencia" aria-labelledby="experiencia-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="01" eyebrow="Grupo Ortiz · 2026 — Presente" title="Experiencia profesional" headingId="experiencia-titulo" />
+        <SectionHeader index="01" eyebrow="Grupo Ortiz · 2026 — Presente" title="Experiencia profesional" headingId="experiencia-titulo" tone="cyan" />
 
         <Reveal className="card card-acc mb-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -197,7 +197,7 @@ function Experience() {
         <div className="mt-3.5 grid gap-3.5 md:grid-cols-[1.4fr_1fr]">
           <Reveal className="card">
             <h3 className="flex items-center gap-2 font-display text-[15px] font-bold text-t1">
-              <FolderGit2 size={17} strokeWidth={1.8} aria-hidden="true" className="text-o2" /> Otros proyectos
+              <FolderGit2 size={17} strokeWidth={1.8} aria-hidden="true" className="text-a2" /> Otros proyectos
             </h3>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-t2">
               {OTROS.map((item) => (
@@ -210,7 +210,7 @@ function Experience() {
 
           <Reveal delay={0.045} className="card">
             <h3 className="flex items-center gap-2 font-display text-[15px] font-bold text-t1">
-              <ClipboardList size={17} strokeWidth={1.8} aria-hidden="true" className="text-o2" /> Forma de trabajo
+              <ClipboardList size={17} strokeWidth={1.8} aria-hidden="true" className="text-a2" /> Forma de trabajo
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-t2">
               Colaboro en auditorías de infraestructura, documentación de arquitecturas en la nube y proyectos de

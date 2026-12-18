@@ -58,7 +58,7 @@ function Skills() {
             return (
               <Reveal key={group.title} delay={staggerDelay(i % 3)} className="card">
                 <h3 className="flex items-center gap-2.5 font-display text-base font-semibold text-t1">
-                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" className="text-o2" />
+                  <Icon size={18} strokeWidth={1.8} aria-hidden="true" className="text-a2" />
                   {group.title}
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -74,7 +74,7 @@ function Skills() {
 
           <Reveal delay={staggerDelay(5)} className="card">
             <h3 className="flex items-center gap-2.5 font-display text-base font-semibold text-t1">
-              <Languages size={18} strokeWidth={1.8} aria-hidden="true" className="text-o2" />
+              <Languages size={18} strokeWidth={1.8} aria-hidden="true" className="text-a2" />
               Idiomas
             </h3>
             <dl className="mt-4 divide-y divide-bd text-sm">

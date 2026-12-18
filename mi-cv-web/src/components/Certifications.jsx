@@ -59,6 +59,7 @@ function Certifications() {
           eyebrow="Anthropic · Claude"
           title="Certificaciones en inteligencia artificial"
           headingId="certificaciones-titulo"
+          tone="orange"
         >
           Formación especializada en el ecosistema Claude, desde el uso diario hasta la construcción de agentes de
           desarrollo. Cada certificación enlaza a su credencial verificable.
@@ -69,9 +70,9 @@ function Certifications() {
             const Icon = course.icon
             return (
               <Reveal key={course.title} delay={staggerDelay(i % 3)} className="h-full">
-                <article className="pcard h-full">
+                <article className="pcard pcard-warm h-full">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-o/25 bg-o/10 text-o2">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-orange-400/20 bg-gradient-to-br from-orange-400/20 to-purple-400/20 text-orange-300">
                       <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <span className="font-mono text-xs text-t3d">Anthropic · {course.date}</span>
@@ -97,7 +98,7 @@ function Certifications() {
                     href={course.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pcard-open mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-[13px] font-semibold text-t1 transition-colors hover:text-o2"
+                    className="pcard-open mt-auto inline-flex items-center gap-1.5 self-start pt-6 text-[13px] font-semibold text-t1 transition-colors hover:text-orange-300"
                   >
                     Ver credencial
                     <span className="sr-only"> de {course.title} (se abre en una pestaña nueva)</span>

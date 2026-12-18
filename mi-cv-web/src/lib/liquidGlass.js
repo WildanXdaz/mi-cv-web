@@ -40,7 +40,7 @@ function buildProfile(thickness) {
   const height = (t) => Math.pow(1 - Math.pow(1 - t, 4), 0.25)
   const profile = new Float32Array(PROFILE_STEPS + 1)
   const eps = 1 / (PROFILE_STEPS * 4)
-  const base = 0.25 // grosor mínimo de vidrio bajo el borde, en unidades de bisel
+  const base = 0.35 // grosor mínimo de vidrio bajo el borde, en unidades de bisel
   let max = 0
   for (let i = 0; i <= PROFILE_STEPS; i++) {
     const t = i / PROFILE_STEPS
