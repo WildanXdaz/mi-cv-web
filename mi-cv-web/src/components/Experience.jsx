@@ -1,167 +1,229 @@
-import { motion } from 'framer-motion'
-import { Truck, Factory, Bot, ClipboardList } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, ClipboardList, FolderGit2 } from 'lucide-react'
+import Modal from './Modal'
+import { Badge, Dot, Reveal, SectionHeader } from './ui'
+import { staggerDelay } from '../lib/motion'
+import { usePointerLight } from '../hooks/usePointerLight'
 
+// Los colores de proyecto solo sirven para distinguir uno de otro; no indican estado.
 const PROJECTS = [
   {
-    icon: Truck,
-    color: 'cyan',
-    title: 'Sistema de Gestión de Flota',
+    id: 'bruckner',
+    name: 'Bruckner OS',
+    subtitle: 'Gestión de flota',
+    color: '#FB670B',
+    status: { label: 'Piloto en producción', tone: 'green' },
     role: 'Desarrollador · Project Owner',
-    stack: ['FastAPI', 'PostgreSQL', 'React'],
+    featured: true,
+    tags: ['FastAPI', 'PostgreSQL', 'React', 'NetSuite', 'LLMs'],
     points: [
-      'Sustituyó el control manual en Excel de más de 100 unidades y operadores.',
-      'Esquema de roles y permisos, auditorías de seguridad y trazabilidad de operaciones.',
-      'Sincronización con el ERP NetSuite mediante una arquitectura cache-first.',
+      'Sustituyó el control manual en Excel de más de 100 unidades y operadores de una empresa de autotransporte.',
+      'Esquema de roles y permisos, auditorías de seguridad y trazabilidad de operaciones; cerca de 300 migraciones de base de datos y una suite de más de 4,000 pruebas automatizadas.',
+      'Sincronización con el ERP NetSuite mediante una arquitectura cache-first; cotizador de rutas con casetas y mapa, y gestión de fleteras externas con rentabilidad y KPIs.',
+      'Asistente de IA que registra datos conversando, con confirmación de la persona, modo anónimo para datos sensibles y conversaciones cifradas.',
       'A partir de auditorías financieras, identifiqué y ayudé a corregir discrepancias en la clasificación de ingresos y datos operativos no capturados.',
+      'Integré el trabajo de otros desarrolladores, desplegué a producción y preparé guías y demos para los usuarios.',
     ],
   },
   {
-    icon: Factory,
-    color: 'emerald',
-    title: 'Gestión de Órdenes de Producción',
+    id: 'requisiciones',
+    name: 'GO Requisiciones',
+    subtitle: 'Compras',
+    color: '#14B8A6',
+    status: { label: 'En producción', tone: 'green' },
+    role: 'Desarrollador · Project Owner',
+    tags: ['Hardening', 'Roles y accesos', 'Google Calendar'],
+    points: [
+      'Plataforma de requisiciones de compra: MVP entregado al 100 % en septiembre de 2026 y en mejora continua.',
+      'Hardening de cuentas, sesiones y archivos, con panel de administración de sistemas y niveles de acceso.',
+      'Integración de correo y Google Calendar configurable desde el panel.',
+    ],
+  },
+  {
+    id: 'observatorio',
+    name: 'Observatorio IO',
+    subtitle: 'Seguimiento de proyectos',
+    color: '#38BDF8',
+    status: { label: 'En producción', tone: 'green' },
+    role: 'Desarrollador · Project Owner',
+    tags: ['MCP', 'API con llaves', 'Claude', 'Reportes'],
+    points: [
+      'Plataforma interna para dar seguimiento a los proyectos del grupo: tableros, entregables con modelo de avance comprometido, métricas y commits por persona.',
+      'Servidor MCP y API con llaves para que agentes de IA (Claude) operen el tablero con los mismos permisos que su usuario.',
+      'Reportes ejecutivos para dirección y exportación a CSV, PDF y HTML.',
+    ],
+  },
+  {
+    id: 'vocero',
+    name: 'Vocero',
+    subtitle: 'Agente de IA para redes sociales',
+    color: '#A78BFA',
+    role: 'Desarrollador de IA aplicada · Project Owner',
+    tags: ['LLMs', 'API de Meta', 'Human-in-the-loop'],
+    points: [
+      'Genera respuestas alineadas a la voz de cinco marcas mediante LLMs, con panel de aprobación humana antes de publicar y módulo de métricas.',
+      'Integración con la API de Meta: lectura y publicación de comentarios en Facebook de punta a punta.',
+    ],
+  },
+  {
+    id: 'sacos',
+    name: 'SACOS 4.0',
+    subtitle: 'Órdenes de producción',
+    color: '#00A36E',
+    status: { label: 'Piloto en planta', tone: 'gray' },
     role: 'Colaborador de desarrollo',
-    stack: ['Modelado de datos', 'Estimación de tiempos'],
+    tags: ['NetSuite', 'Planeación', 'Estimación de tiempos'],
     points: [
-      'Sistema de órdenes de producción para una planta industrial.',
+      'Sistema de órdenes de producción para una planta industrial: planeación semanal, conciliación con NetSuite, almacén, calidad y ventas.',
       'Modelo de estimación de tiempos de entrega calibrado con datos operativos reales.',
-    ],
-  },
-  {
-    icon: Bot,
-    color: 'purple',
-    title: 'Agente de IA para Redes Sociales',
-    role: 'Desarrollador de IA aplicada',
-    stack: ['LLMs', 'API de Meta', 'Human-in-the-loop'],
-    points: [
-      'Genera respuestas alineadas a la voz de cada marca mediante modelos de lenguaje (LLMs).',
-      'Flujo de aprobación humana antes de publicar, integrado con la API de Meta.',
     ],
   },
 ]
 
-const COLOR_MAP = {
-  cyan: {
-    ring: 'border-cyan-500/40',
-    text: 'text-cyan-400',
-    glow: 'shadow-cyan-500/20',
-    dot: 'bg-cyan-400',
-    chip: 'bg-cyan-500/10 text-cyan-300 border-cyan-500/20',
+const OTROS = [
+  { name: 'Cotizador de envíos', text: 'Comparador de fleteras integrado como sección de Bruckner OS.' },
+  { name: 'GO Desempeño', text: 'Colaboración en una plataforma de indicadores de desempeño en piloto en planta.' },
+  {
+    name: 'Estudio web con acceso por roles',
+    text: 'Login, roles y bitácora, desplegado en un servidor macOS propio con túnel de Cloudflare.',
   },
-  emerald: {
-    ring: 'border-emerald-500/40',
-    text: 'text-emerald-400',
-    glow: 'shadow-emerald-500/20',
-    dot: 'bg-emerald-400',
-    chip: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20',
-  },
-  purple: {
-    ring: 'border-purple-500/40',
-    text: 'text-purple-400',
-    glow: 'shadow-purple-500/20',
-    dot: 'bg-purple-400',
-    chip: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
-  },
+]
+
+function ProjectCard({ project, index, onOpen }) {
+  const onPointerMove = usePointerLight()
+  return (
+    <Reveal delay={staggerDelay(index)} className={project.featured ? 'md:col-span-2' : ''}>
+      <article className="pcard h-full" onPointerMove={onPointerMove}>
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <div className="flex min-w-0 items-center gap-3">
+            <Dot color={project.color} />
+            <h3 className="font-display text-xl font-semibold leading-tight tracking-[-0.01em] text-t1">
+              {project.name}
+            </h3>
+          </div>
+          {project.status && <Badge tone={project.status.tone}>{project.status.label}</Badge>}
+        </div>
+        <p className="mt-1.5 pl-[22px] text-[13px] text-t3d">{project.subtitle}</p>
+        <p className="mt-4 font-mono text-xs tracking-wide text-o2">{project.role}</p>
+
+        <p className="mt-4 text-sm leading-relaxed text-t2">{project.points[0]}</p>
+
+        <ul className="mt-5 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <li key={tag} className="chip">
+              {tag}
+            </li>
+          ))}
+        </ul>
+
+        <button
+          type="button"
+          onClick={() => onOpen(project)}
+          aria-haspopup="dialog"
+          className="pcard-open mt-6 inline-flex cursor-pointer items-center gap-1.5 self-start text-[13px] font-semibold text-t1 transition-colors hover:text-o2"
+        >
+          Ver detalle
+          <span className="sr-only"> de {project.name}</span>
+          <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+      </article>
+    </Reveal>
+  )
 }
 
-function ProjectCard({ project, index }) {
-  const c = COLOR_MAP[project.color]
-  const fromLeft = index % 2 === 0
-  const Icon = project.icon
-
+function ProjectDetail({ project }) {
+  if (!project) return null
   return (
-    <div className="relative md:grid md:grid-cols-2 md:gap-10 items-center">
-      <span
-        className={`hidden md:flex absolute left-1/2 -translate-x-1/2 top-6 h-4 w-4 rounded-full ${c.dot} ring-4 ring-[#05070d] z-10`}
-      />
+    <>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <p className="font-mono text-xs tracking-wide text-o2">{project.role}</p>
+        {project.status && <Badge tone={project.status.tone}>{project.status.label}</Badge>}
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, x: fromLeft ? -40 : 40 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`${fromLeft ? 'md:col-start-1' : 'md:col-start-2 md:row-start-1'}`}
-      >
-        <div
-          className={`bg-white/[0.03] backdrop-blur-xl p-7 rounded-2xl border ${c.ring} shadow-xl ${c.glow} hover:bg-white/[0.06] transition-colors duration-300 ${
-            fromLeft ? 'md:mr-6' : 'md:ml-6'
-          }`}
-        >
-          <div className="flex items-center gap-3 mb-1">
-            <span className={`flex items-center justify-center h-9 w-9 rounded-lg bg-white/5 border border-white/10 ${c.text}`}>
-              <Icon size={18} strokeWidth={2} />
-            </span>
-            <h3 className="text-lg font-bold text-slate-100">{project.title}</h3>
-          </div>
-          <p className={`text-xs font-mono tracking-wide mb-4 ${c.text}`}>{project.role}</p>
+      <ul className="mt-5 space-y-3 text-sm leading-relaxed text-t2">
+        {project.points.map((point) => (
+          <li key={point} className="flex gap-3">
+            <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full" style={{ background: project.color }} aria-hidden="true" />
+            {point}
+          </li>
+        ))}
+      </ul>
 
-          <ul className="space-y-2.5 text-sm text-slate-400 leading-relaxed mb-5">
-            {project.points.map((point) => (
-              <li key={point} className="flex gap-2.5">
-                <span className={`mt-1.5 h-1 w-1 rounded-full ${c.dot} shrink-0`} />
-                {point}
-              </li>
-            ))}
-          </ul>
-
-          <div className="flex flex-wrap gap-2">
-            {project.stack.map((s) => (
-              <span key={s} className={`text-xs font-mono px-2.5 py-1 rounded-md border ${c.chip}`}>
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-    </div>
+      <ul className="mt-6 flex flex-wrap gap-1.5">
+        {project.tags.map((tag) => (
+          <li key={tag} className="chip">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
 
 function Experience() {
+  const [selected, setSelected] = useState(null)
+  const [open, setOpen] = useState(false)
+
+  const openProject = (project) => {
+    setSelected(project)
+    setOpen(true)
+  }
+
   return (
-    <section id="experiencia" className="relative max-w-6xl mx-auto px-6 py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-6"
-      >
-        <span className="text-cyan-400 font-mono text-sm tracking-widest uppercase">Grupo Ortiz</span>
-        <h2 className="font-display text-3xl md:text-5xl font-bold mt-3 mb-6 text-slate-100">
-          Experiencia profesional reciente
-        </h2>
-        <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Colaboro en el desarrollo de sistemas internos de automatización, trabajando bajo un framework propio que exige
-          documentación, trazabilidad de errores y verificación constante en cada entrega.
-        </p>
-      </motion.div>
+    <section id="experiencia" aria-labelledby="experiencia-titulo" className="relative px-5 py-20 sm:px-7 md:py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeader index="01" eyebrow="Grupo Ortiz · 2026 — Presente" title="Experiencia profesional" headingId="experiencia-titulo" />
 
-      <div className="relative mt-20">
-        <div className="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-500/40 via-slate-700/40 to-purple-500/40" />
+        <Reveal className="card card-acc mb-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="font-display text-lg font-semibold tracking-[-0.01em] text-t1">Grupo Ortiz</p>
+              <p className="mt-1 text-sm text-t2">Ingeniero de Sistemas · Automatización e IA</p>
+            </div>
+            <span className="font-mono text-xs text-t3d">2026 — Presente</span>
+          </div>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-t2">
+            Owner de cuatro sistemas internos y colaborador en dos más, bajo un framework propio que exige documentación,
+            trazabilidad de errores y verificación constante en cada entrega.
+          </p>
+        </Reveal>
 
-        <div className="space-y-14 md:space-y-20">
+        <div className="grid gap-3.5 md:grid-cols-2">
           {PROJECTS.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
+            <ProjectCard key={project.id} project={project} index={i} onOpen={openProject} />
           ))}
+        </div>
+
+        <div className="mt-3.5 grid gap-3.5 md:grid-cols-[1.4fr_1fr]">
+          <Reveal className="card">
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-bold text-t1">
+              <FolderGit2 size={17} strokeWidth={1.8} aria-hidden="true" className="text-o2" /> Otros proyectos
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm leading-relaxed text-t2">
+              {OTROS.map((item) => (
+                <li key={item.name}>
+                  <strong className="font-semibold text-t1">{item.name}.</strong> {item.text}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.045} className="card">
+            <h3 className="flex items-center gap-2 font-display text-[15px] font-bold text-t1">
+              <ClipboardList size={17} strokeWidth={1.8} aria-hidden="true" className="text-o2" /> Forma de trabajo
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-t2">
+              Colaboro en auditorías de infraestructura, documentación de arquitecturas en la nube y proyectos de
+              desarrollo web en equipo, con control de versiones colaborativo, documentación y verificación constante en
+              cada entrega.
+            </p>
+          </Reveal>
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="mt-20 rounded-2xl border border-slate-700/50 bg-white/[0.02] p-8 backdrop-blur-xl"
-      >
-        <h3 className="text-slate-200 font-bold mb-4 flex items-center gap-2">
-          <ClipboardList size={18} className="text-slate-300" /> Forma de trabajo
-        </h3>
-        <p className="text-slate-400 text-sm leading-relaxed">
-          Colaboro activamente en auditorías de infraestructura, documentación de arquitecturas en la nube y proyectos
-          freelance de desarrollo web en equipo, con control de versiones colaborativo y verificación constante en cada
-          entrega.
-        </p>
-      </motion.div>
+      <Modal open={open} onClose={() => setOpen(false)} title={selected ? `${selected.name} · ${selected.subtitle}` : ''}>
+        <ProjectDetail project={selected} />
+      </Modal>
     </section>
   )
 }

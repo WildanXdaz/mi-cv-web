@@ -1,80 +1,127 @@
-import { motion } from 'framer-motion'
+import { ArrowDown, Languages, MapPin, ShieldCheck, Briefcase } from 'lucide-react'
+import { CONTACT } from '../data/contact'
+import { KPI, Reveal } from './ui'
+import { staggerDelay } from '../lib/motion'
 
-const STACK_PILLS = ['Hardening', 'Redes LAN/WAN', 'AWS', 'VMware', 'Fortinet', 'Python', 'n8n', 'React']
+const COMPETENCIAS = [
+  'Hardening', 'Pentesting web', 'Redes LAN/WAN', 'Fortinet', 'AWS', 'VMware', 'Docker', 'Python',
+  'FastAPI', 'PostgreSQL', 'React', 'n8n', 'NetSuite', 'Claude Code', 'MCP', 'LLMs',
+]
+
+const KPIS = [
+  { label: 'Sistemas como Project Owner', value: 4, sub: 'y colaborador en 2 más' },
+  { label: 'Unidades y operadores', value: 100, suffix: '+', sub: 'migrados del control manual en Excel' },
+  { label: 'Pruebas automatizadas', value: 4000, suffix: '+', sub: 'en Bruckner OS' },
+  { label: 'Certificaciones Anthropic', value: 6, sub: 'con credencial verificable' },
+]
+
+function FichaRow({ icon, label, children }) {
+  const Icon = icon
+  return (
+    <div className="flex gap-3 py-3 first:pt-0 last:pb-0">
+      <Icon size={16} strokeWidth={1.8} aria-hidden="true" className="mt-0.5 shrink-0 text-o2" />
+      <div className="min-w-0">
+        <dt className="kpi-label">{label}</dt>
+        <dd className="mt-1.5 text-sm leading-snug text-t1">{children}</dd>
+      </div>
+    </div>
+  )
+}
 
 function Hero() {
   return (
-    <section id="top" className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20">
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-        className="max-w-3xl text-center"
-      >
-        <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold tracking-widest uppercase mb-8 border border-emerald-500/20">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-          </span>
-          Disponible para proyectos
-        </span>
-
-        <h1 className="font-display text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-white via-slate-200 to-slate-500 mb-4 tracking-tight leading-[1.05]">
-          Gerardo Aguilar
-        </h1>
-
-        <p className="text-slate-400 text-sm md:text-base font-mono tracking-wide mb-6">
-          Ingeniero en Sistemas Computacionales · Instituto Tecnológico de Morelia
-        </p>
-
-        <p className="text-xl md:text-2xl font-display text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 font-semibold mb-8">
-          Seguridad de Infraestructura · Automatización · Desarrollo con IA
-        </p>
-
-        <p className="text-slate-400 text-base md:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
-          Especializado en <strong className="text-slate-200 font-semibold">Seguridad en
-          Infraestructura y Servicios</strong>: hardening de servidores, administración de redes y protección de
-          sistemas. Complemento este perfil con experiencia práctica en entornos <strong className="text-slate-200 font-semibold">AWS</strong> y
-          virtualización con <strong className="text-slate-200 font-semibold">VMware</strong>, automatización con
-          <strong className="text-slate-200 font-semibold"> Python, Bash y n8n</strong>, y desarrollo web con
-          <strong className="text-slate-200 font-semibold"> React, Vite y Tailwind</strong>.
-        </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
-          {STACK_PILLS.map((item) => (
-            <span
-              key={item}
-              className="px-3 py-1.5 rounded-full text-xs font-mono font-medium text-slate-300 bg-white/5 border border-white/10 backdrop-blur-sm"
-            >
-              {item}
+    <section
+      id="top"
+      className="relative px-5 pb-16 pt-[calc(var(--bar-floor)+2.5rem)] sm:px-7 lg:pt-[calc(var(--bar-floor)+4rem)]"
+    >
+      <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <div>
+          <Reveal>
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-bd2 bg-s1/80 py-1.5 pl-3 pr-4 font-mono text-[11px] font-medium tracking-wide text-t2">
+              <span className="dot" style={{ '--c': 'var(--color-ve2)' }} aria-hidden="true" />
+              Grupo Ortiz · Ingeniero de Sistemas
             </span>
-          ))}
+          </Reveal>
+
+          <Reveal delay={0.045}>
+            <h1 className="mt-7 font-display text-[length:clamp(2.75rem,8vw,5.25rem)] font-semibold leading-[1.02] tracking-[-0.02em] text-t1">
+              Gerardo
+              <br />
+              <span className="bg-gradient-to-r from-o2 to-o bg-clip-text text-transparent">Aguilar Barrera</span>
+            </h1>
+          </Reveal>
+
+          <Reveal delay={0.09}>
+            <p className="mt-5 font-mono text-[13px] tracking-wide text-t2 md:text-sm">
+              Ingeniero en Sistemas Computacionales
+            </p>
+            <p className="ey mt-4 !leading-relaxed">Seguridad de Infraestructura · Automatización · Desarrollo con IA</p>
+          </Reveal>
+
+          <Reveal delay={0.135}>
+            <p className="mt-7 max-w-2xl text-base leading-relaxed text-t2 md:text-[17px]">
+              Ingeniero en Sistemas Computacionales con especialidad en{' '}
+              <strong className="font-semibold text-t1">Seguridad en Infraestructura y Servicios</strong>. En Grupo Ortiz
+              diseño, desarrollo y despliego sistemas internos de automatización que hoy operan en producción, integrados
+              con el ERP <strong className="font-semibold text-t1">NetSuite</strong> y con asistentes de inteligencia
+              artificial. Combino hardening, redes y seguridad ofensiva con desarrollo full-stack (FastAPI, PostgreSQL,
+              React) y desarrollo con agentes de IA (Claude Code). Trabajo con documentación, trazabilidad y verificación
+              constante en cada entrega.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.18} className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#experiencia" className="btn btn-prim">
+              Ver mi experiencia
+              <ArrowDown size={15} strokeWidth={1.8} aria-hidden="true" />
+            </a>
+            <a href="#contacto" className="btn">
+              Contactarme
+            </a>
+          </Reveal>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="#experiencia"
-            className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-bold rounded-xl transition-all duration-300 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-400/40 hover:-translate-y-0.5"
-          >
-            Ver mi experiencia
-          </a>
-          <a
-            href="#contacto"
-            className="px-8 py-3 bg-white/5 hover:bg-white/10 text-slate-200 font-bold rounded-xl border border-white/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5"
-          >
-            Contactarme
-          </a>
-        </div>
-      </motion.div>
+        <Reveal delay={0.135}>
+          <aside className="card card-acc" aria-label="Ficha de perfil">
+            <p className="ey mb-5">Ficha</p>
+            <dl className="divide-y divide-bd">
+              <FichaRow icon={Briefcase} label="Posición actual">
+                Ingeniero de Sistemas · Automatización e IA
+                <span className="mt-1 block font-mono text-xs text-t3d">Grupo Ortiz · 2026 — Presente</span>
+              </FichaRow>
+              <FichaRow icon={ShieldCheck} label="Especialidad">
+                Seguridad en Infraestructura y Servicios
+              </FichaRow>
+              <FichaRow icon={MapPin} label="Ubicación">
+                {CONTACT.location}
+              </FichaRow>
+              <FichaRow icon={Languages} label="Idiomas">
+                Español <span className="text-t3d">· Nativo</span>
+                <br />
+                Inglés <span className="text-t3d">· Básico</span>
+              </FichaRow>
+            </dl>
+            <div className="mt-5 border-t border-bd pt-5">
+              <p className="kpi-label mb-3">Competencias</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {COMPETENCIAS.map((c) => (
+                  <li key={c} className="chip">
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </Reveal>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 8, 0] }}
-        transition={{ delay: 1, duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-8 text-slate-500 text-xs font-mono tracking-widest uppercase"
-      >
-        Scroll ↓
-      </motion.div>
+      <div className="mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-3.5 lg:grid-cols-4">
+        {KPIS.map((kpi, i) => (
+          <Reveal key={kpi.label} delay={staggerDelay(i)}>
+            <KPI {...kpi} />
+          </Reveal>
+        ))}
+      </div>
     </section>
   )
 }
